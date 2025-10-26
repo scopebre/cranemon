@@ -36,7 +36,7 @@
     <div class="row">
         <div class="col-md-12">
         <h2>Welcome {{user.first_name | title}}</h2>
-        {% if carts %}
+        {% if cartitems %}
         <p>Your Cart</p>
         <table class="table">
             <thead>
@@ -47,10 +47,10 @@
             </tr>
             </thead>
             <tbody>
-                {% for cart in carts %}
+                {% for cartitem in cartitems %}
                 <tr>
-                    <td>{{cart.product}}</td>
-                    <td>{{cart.quantity}}</td>
+                    <td>{{cartitem.product}}</td>
+                    <td>{{cartitem.quantity}}</td>
                     {% comment %} <td>
                     <a class="btn btn-light" href="{ url 'listings:listing' contact.listing_id}">View Listing</a>
                     <button class ="btn btn-danger" data-url="{% url 'contacts:delete_contact' contact.id %}" data-toggle="modal" data-target="#deleteConfirmModal" data-id="{{contact.id}}">Delete Listing</button>
